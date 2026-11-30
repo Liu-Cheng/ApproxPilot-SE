@@ -37,7 +37,7 @@
 
 \hyphenation{ap-prox-i-mate ac-cel-er-a-tor sur-ro-gate mul-ti-ob-jec-tive non-dom-i-nat-ed}
 
-\title{ApproxPilot-SE: Self-Evolving Design Space Exploration for Approximate Accelerators}
+\title{ApproxPilot-SE: Optimizing Approximate Accelerators via Self-Evolving Design Space Exploration}
 
 \author{Yanzhe~Wang,
         Cheng~Liu,~\IEEEmembership{Senior Member,~IEEE,}
@@ -62,37 +62,7 @@
 
 
 \begin{abstract}
-Approximate computing improves accelerator power, 
-performance, and area (PPA) through arithmetic-unit 
-approximation while preserving acceptable application 
-quality. Surrogate-assisted design space exploration 
-(DSE) enables efficient optimization of approximate 
-accelerators but often requires substantial labeled data, 
-incurring considerable evaluation costs. We propose 
-ApproxPilot-SE, a self-evolving DSE framework that 
-starts with a limited labeled dataset and progressively 
-refines its surrogate models during exploration. To 
-mitigate prediction bias with limited training data, 
-ApproxPilot-SE calibrates latency predictions using 
-the residuals of similar measured configurations. 
-Pareto-guided selection directs logic synthesis and 
-application-quality evaluation toward promising 
-configurations, reducing reliance on biased predictions. 
-The resulting measurements expand both the training 
-dataset and calibration reference set, enabling 
-surrogate learning and DSE to co-evolve. Across five 
-accelerator benchmarks and five structural similarity 
-index (SSIM) retention requirements, ApproxPilot-SE 
-achieves the highest verified PPA-product gain in 22 
-of 25 settings with 720 training configurations per 
-method. At 90\% SSIM retention, it achieves a geometric 
-mean gain ratio of 1.44 relative to the strongest 
-baseline for each benchmark. On KMeans, ApproxPilot-SE 
-achieves a 299.99-fold PPA-product gain while satisfying 
-the 80\% SSIM-retention constraint. These results 
-demonstrate the effectiveness of self-evolving 
-exploration in improving hardware--quality tradeoffs 
-with limited training data.
+Optimizing approximate accelerators requires selecting appropriate arithmetic-unit implementations to improve power, performance, and area (PPA) while satisfying application-quality constraints. The combinatorial design space and costly hardware evaluations make this task challenging. Surrogate models accelerate design space exploration (DSE), but acquiring sufficient training data incurs substantial evaluation costs. We present ApproxPilot-SE, a framework for approximate accelerator optimization via self-evolving DSE. It begins with a limited labeled dataset and uses configuration-aware graph neural networks to predict PPA and application quality. To support optimization with initially imperfect models, it calibrates latency predictions using residuals from similar measured configurations. Pareto-guided selection directs logic synthesis and application-quality evaluation toward promising designs, reducing reliance on biased predictions. The resulting measurements update both the surrogate models and calibration references, enabling surrogate learning and DSE to co-evolve toward better accelerator configurations. Across five accelerator benchmarks and five structural similarity index (SSIM) retention requirements, ApproxPilot-SE achieves the highest verified PPA-product gain in 22 of 25 settings with 720 training configurations per method. At 90\% SSIM retention, its maximum verified PPA-product gain is 1.44 times that of the strongest baseline per benchmark, measured as the geometric mean across five benchmarks. On KMeans, it achieves a 299.99-fold PPA-product gain relative to the exact design under the 80\% SSIM-retention constraint. These results demonstrate improved approximate accelerator PPA under application-quality constraints with limited training data.
 \end{abstract}
 
 
