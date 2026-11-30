@@ -54,98 +54,102 @@ KMeans & Add / Sub / Mul / Sqrt & 16 & $7.56\times10^{34}$ \\
 
 
 
+
 \begin{table*}[t]
 \centering
-\caption{Verified relative PPA HV under different SSIM-retention constraints.}
+\caption{Maximum verified PPA-product gain under different SSIM-retention constraints.}
 \label{tab:hv_gain}
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.10}
-\begin{tabular*}{\textwidth}
+\begin{tabular*}{0.94\textwidth}
 {@{\extracolsep{\fill}}llccccc@{}}
 \toprule
 Benchmark & Method
-& $\geq80\%$
-& $\geq85\%$
-& $\geq90\%$
-& $\geq95\%$
-& $\geq99\%$ \\
+& $\geq80\%$ & $\geq85\%$ & $\geq90\%$
+& $\geq95\%$ & $\geq99\%$ \\
 \midrule
 
 \multirow{3}{*}{DCT}
 & ApproxPilot
-& 6.11$\times$ & 5.91$\times$ & 4.34$\times$
-& 2.42$\times$ & 1.00$\times$ \\
+& 1.19$\times$ & 1.19$\times$ & 1.16$\times$
+& 1.03$\times$ & 1.00$\times$ \\
 & ApproxGNN
-& 4.62$\times$ & 4.62$\times$ & 3.95$\times$
-& 3.43$\times$ & 1.14$\times$ \\
+& 1.21$\times$ & 1.21$\times$ & 1.21$\times$
+& 1.11$\times$ & 1.00$\times$ \\
 & ApproxPilot-SE
-& \textbf{15.50$\times$} & \textbf{15.24$\times$}
-& \textbf{13.81$\times$} & \textbf{12.28$\times$}
-& \textbf{10.25$\times$} \\
+& \textbf{1.94$\times$} & \textbf{1.88$\times$}
+& \textbf{1.88$\times$} & \textbf{1.88$\times$}
+& \textbf{1.73$\times$} \\
 \addlinespace[3pt]
 
 \multirow{3}{*}{Laplace}
 & ApproxPilot
-& 49.16$\times$ & 39.97$\times$ & 27.58$\times$
-& 3.22$\times$ & 3.10$\times$ \\
+& 5.80$\times$ & 4.52$\times$ & 3.13$\times$
+& 1.18$\times$ & 1.18$\times$ \\
 & ApproxGNN
-& 18.27$\times$ & 18.27$\times$ & 17.27$\times$
-& 13.88$\times$ & 10.21$\times$ \\
+& 2.18$\times$ & 2.18$\times$ & 2.03$\times$
+& 1.77$\times$ & 1.48$\times$ \\
 & ApproxPilot-SE
-& \textbf{55.45$\times$} & \textbf{48.51$\times$}
-& \textbf{32.97$\times$} & \textbf{21.63$\times$}
-& \textbf{10.72$\times$} \\
+& \textbf{7.57$\times$} & \textbf{4.75$\times$}
+& \textbf{3.26$\times$} & \textbf{2.32$\times$}
+& \textbf{1.80$\times$} \\
 \addlinespace[3pt]
 
 \multirow{3}{*}{Sobel}
 & ApproxPilot
-& 30.82$\times$ & 19.62$\times$ & 15.75$\times$
-& 8.18$\times$ & \textbf{4.67$\times$} \\
+& 2.27$\times$ & 2.27$\times$ & 2.05$\times$
+& 1.52$\times$ & 1.24$\times$ \\
 & ApproxGNN
-& \textbf{33.85$\times$} & 17.51$\times$ & 8.75$\times$
-& 8.75$\times$ & 2.34$\times$ \\
+& \textbf{3.54$\times$} & 2.20$\times$
+& 1.58$\times$ & 1.58$\times$ & 1.08$\times$ \\
 & ApproxPilot-SE
-& \textbf{33.85$\times$} & \textbf{20.46$\times$}
-& \textbf{16.06$\times$} & \textbf{12.28$\times$}
-& 4.06$\times$ \\
+& 2.84$\times$ & \textbf{2.47$\times$}
+& \textbf{2.06$\times$} & \textbf{1.90$\times$}
+& \textbf{1.37$\times$} \\
 \addlinespace[3pt]
 
 \multirow{3}{*}{Gaussian}
 & ApproxPilot
-& 42.50$\times$ & 34.79$\times$ & 27.58$\times$
-& 12.82$\times$ & 1.00$\times$ \\
+& 5.29$\times$ & \textbf{5.29$\times$}
+& \textbf{3.20$\times$} & 1.73$\times$
+& 1.00$\times$ \\
 & ApproxGNN
-& 43.24$\times$ & 18.28$\times$ & 8.96$\times$
-& 3.95$\times$ & 1.64$\times$ \\
+& 4.73$\times$ & 2.11$\times$ & 1.56$\times$
+& 1.24$\times$ & 1.08$\times$ \\
 & ApproxPilot-SE
-& \textbf{48.00$\times$} & \textbf{48.00$\times$}
-& \textbf{33.49$\times$} & \textbf{17.17$\times$}
-& \textbf{7.46$\times$} \\
+& \textbf{5.90$\times$} & 3.17$\times$
+& 3.17$\times$ & \textbf{2.41$\times$}
+& \textbf{1.34$\times$} \\
 \addlinespace[3pt]
 
 \multirow{3}{*}{KMeans}
 & ApproxPilot
-& 54.88$\times$ & 3.84$\times$ & 2.89$\times$
-& 1.73$\times$ & 1.11$\times$ \\
+& 1.22$\times$ & 1.22$\times$ & 1.09$\times$
+& 1.00$\times$ & 1.00$\times$ \\
 & ApproxGNN
-& 69.55$\times$ & 10.51$\times$ & 2.93$\times$
-& 2.93$\times$ & 1.00$\times$ \\
+& 8.43$\times$ & 1.22$\times$ & 1.16$\times$
+& 1.16$\times$ & 1.00$\times$ \\
 & ApproxPilot-SE
-& \textbf{238.74$\times$} & \textbf{95.83$\times$}
-& \textbf{39.63$\times$} & \textbf{17.78$\times$}
-& \textbf{1.59$\times$} \\
+& \textbf{299.99$\times$} & \textbf{6.84$\times$}
+& \textbf{4.52$\times$} & \textbf{1.64$\times$}
+& \textbf{1.02$\times$} \\
 \bottomrule
 \end{tabular*}
 
 \vspace{2pt}
 \parbox{0.94\textwidth}{%
 \footnotesize\raggedright
-\textit{Note:} Each method uses 720 labeled training configurations and an additional disjoint set of 60 validation configurations. The 100 final candidates are independently verified and excluded from both sets. Bold indicates the highest value in each comparison. Ties are both highlighted.
+\textit{Note:} Each method uses 720 labeled training
+configurations and an additional disjoint set of 60
+validation configurations. The 100 final candidates
+are selected for independent verification.
+Values represent the maximum verified single-design
+PPA-product gain relative to the exact design.
+Bold indicates the highest value in each comparison.
 }
-
-
 \end{table*}
+
 
 
 
@@ -173,20 +177,39 @@ ApproxPilot and ApproxGNN serve as the baselines, retaining their respective pre
 
 
 
+
 \noindent\textbf{Evaluation metric:}
-We employ relative three-dimensional PPA hypervolume (HV) to evaluate the optimization results under different SSIM-retention constraints. Area, power, and latency are normalized by the corresponding values of the exact accelerator. With reference point $\mathbf{r}$, relative HV is defined as
+We use the maximum verified PPA-product gain to evaluate
+hardware optimization under different SSIM-retention
+constraints. For a candidate configuration $\mathbf{x}$,
+the PPA-product gain relative to the fully exact design is
+defined as
 \begin{equation}
-    \mathrm{HV}_{\mathrm{rel}}
-    =
-    \frac{
-        \mathrm{HV}(\mathcal{P}_{\tau}
-        \cup\{\mathbf{f}_{\mathrm{ex}}\},\mathbf{r})
-    }{
-        \mathrm{HV}(\{\mathbf{f}_{\mathrm{ex}}\},\mathbf{r})
-    },
-    \label{eq:relative_hv}
+G_{\mathrm{PPA}}(\mathbf{x})
+=
+\frac{A_{\mathrm{ex}}P_{\mathrm{ex}}L_{\mathrm{ex}}}
+{A(\mathbf{x})P(\mathbf{x})L(\mathbf{x})}.
 \end{equation}
-where $\mathbf{f}_{\mathrm{ex}}=(1,1,1)$ and $\mathcal{P}_{\tau}$ contains the measured PPA points satisfying the SSIM-retention threshold $\tau$. The reference point is set to $\mathbf{r}=(1.1,1.1,1.7)$ based on the observed distribution of normalized PPA values, with a larger margin for latency to accommodate its wider variation. A larger relative HV indicates better combined area, power, and latency tradeoffs. All reported HV values are computed from ground-truth-verified designs.
+Given a set of ground-truth-verified candidates
+$\mathcal{S}$ and an SSIM-retention threshold $\tau$,
+the reported optimization quality is
+\begin{equation}
+G_{\max}(\tau)
+=
+\max_{\mathbf{x}\in
+\mathcal{S}_{\tau}\cup\{\mathbf{x}_{\mathrm{ex}}\}}
+G_{\mathrm{PPA}}(\mathbf{x}),
+\end{equation}
+where
+$\mathcal{S}_{\tau}
+=\{\mathbf{x}\in\mathcal{S}\mid
+\mathrm{Acc}(\mathbf{x})/
+\mathrm{Acc}_{\mathrm{ex}}\geq\tau\}$.
+The fully exact configuration provides a baseline
+gain of $1.0$. Larger values indicate greater
+reductions in the combined area, power, and latency
+product. All reported gains are obtained from
+ground-truth-verified designs.
 
 
 
@@ -202,7 +225,7 @@ where $\mathbf{f}_{\mathrm{ex}}=(1,1,1)$ and $\mathcal{P}_{\tau}$ contains the m
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{pareto_comparison.pdf}
+\includegraphics[width=\textwidth]{figures/TCAD_results_reference_palette_PDF/Fig2_PPA_SSIM.pdf}
 \caption{Measured DCT PPA--SSIM tradeoffs: (a) Area, (b) Power, and (c) Latency.}
 \label{fig:measured_pareto}
 \end{figure*}
@@ -216,19 +239,79 @@ where $\mathbf{f}_{\mathrm{ex}}=(1,1,1)$ and $\mathcal{P}_{\tau}$ contains the m
 \subsubsection{Comparison Protocol}
 Table~\ref{tab:hv_gain} compares the three methods on the five benchmarks in Section~\ref{sec:setup} at a matched budget of 720 labeled training configurations per method and benchmark. ApproxPilot-SE divides this budget between $n_0$ initial configurations and batches of $b_t$ newly measured configurations acquired over $R$ feedback rounds, so that $n_0+\sum_{t=1}^{R} b_t=720$. Specifically, $n_0=540$, $R=2$, and $b_1=b_2=90$. In each feedback round, 18 configurations are allocated to accuracy-boundary sampling, while the remaining 72 are selected through Pareto-guided acquisition. The new labels update both the surrogates and the calibration references.
 
-For the baselines, the comparison counts target configurations used for training or adaptation. Any source-domain pretraining is accounted for separately. ApproxPilot uses randomly sampled target configurations for surrogate training. ApproxGNN uses the other four benchmarks for source-domain pretraining and adapts its pretrained model to the target benchmark using the matched target-label budget. Each method uses an additional set of 60 validation configurations, disjoint from the 720 training configurations. Each method performs 15,000 surrogate-guided trials in the final search. The final 100 candidates per method are evaluated independently and are not counted as training labels. Verified relative HV is evaluated at 80\%, 85\%, 90\%, 95\%, and 99\% SSIM retention using the exact design as the reference.
+For the baselines, the comparison counts target configurations used for training or adaptation. Any source-domain pretraining is accounted for separately. ApproxPilot uses randomly sampled target configurations for surrogate training. ApproxGNN uses the other four benchmarks for source-domain pretraining and adapts its pretrained model to the target benchmark using the matched target-label budget. Each method uses an additional set of 60 validation configurations, disjoint from the 720 training configurations. Each method performs 15,000 surrogate-guided trials in the final search. The final 100 candidates per method are evaluated independently and are not counted as training labels. The maximum verified PPA-product gain is evaluated  at 80\%, 85\%, 90\%, 95\%, and 99\% SSIM retention using the exact design as the reference.
 
 
 
 \subsubsection{Verified PPA Trade-offs}
-\noindent\textit{Comparison with exact designs:}
-At 80\% SSIM retention, all three methods improve on the exact-only reference on all five benchmarks. ApproxPilot-SE attains relative HV between 15.50$\times$ on DCT and 238.74$\times$ on KMeans. As the required retention increases, fewer measured designs remain feasible and the achievable HV falls. This effect is especially strong for KMeans, whose relative HV for ApproxPilot-SE falls from 238.74$\times$ at 80\% retention to 1.59$\times$ at 99\%. At 99\%, however, ApproxPilot-SE still exceeds the exact-only reference on all five benchmarks. It retains the largest relative HV on Laplace (10.72$\times$) and DCT (10.25$\times$), followed by Gaussian (7.46$\times$), Sobel (4.06$\times$), and KMeans (1.59$\times$). A value of 1.00$\times$ indicates that the verified candidates add no PPA hypervolume beyond the exact design.
 
-\noindent\textit{Comparison with prior methods:}
-Across the 25 benchmark--threshold pairs, the geometric mean of the relative-HV ratios is 2.61$\times$ against ApproxPilot and 2.79$\times$ against ApproxGNN. The maximum ratios are 24.96$\times$ against ApproxPilot on KMeans at 85\% retention and 13.53$\times$ against ApproxGNN on KMeans at 90\% retention. Taking the stronger baseline separately for each pair gives a geometric mean of 2.09$\times$ and a maximum of 13.53$\times$ (KMeans at 90\%: 39.63$\times$ versus 2.93$\times$). ApproxPilot-SE leads outright in 23 of 25 pairs, ties ApproxGNN on Sobel at 80\%, and trails ApproxPilot only on Sobel at 99\%. It leads on all five benchmarks at each threshold from 85\% through 95\%. The gains vary by workload: on Sobel they are generally smaller, whereas KMeans shows a large advantage at intermediate thresholds and DCT and Gaussian show their largest advantages at 99\%. The large KMeans ratio at 90\% reflects both the PPA trade-offs found by ApproxPilot-SE and the small HV achieved by both baselines at that threshold.
+\textit{Comparison with exact designs:}
+At 80\% SSIM retention, all three methods identify
+configurations with PPA-product gains above the exact
+baseline on all five benchmarks. ApproxPilot-SE achieves
+gains of 1.94$\times$ on DCT, 7.57$\times$ on Laplace,
+2.84$\times$ on Sobel, 5.90$\times$ on Gaussian, and
+299.99$\times$ on KMeans. As the required SSIM retention
+increases, the set of feasible configurations becomes
+more restricted. Nevertheless, ApproxPilot-SE continues
+to identify configurations with PPA-product gains above
+1.0$\times$ on all five benchmarks even at 99\% retention.
+The corresponding gains are 1.73$\times$, 1.80$\times$,
+1.37$\times$, 1.34$\times$, and 1.02$\times$, respectively.
+
+\textit{Comparison with prior methods:}
+Across the 25 benchmark--retention combinations,
+ApproxPilot-SE achieves the highest maximum verified
+PPA-product gain in 22 settings. The geometric mean
+of its gain relative to the stronger baseline in each
+setting is 1.53$\times$. At 90\% SSIM retention,
+ApproxPilot-SE achieves a geometric mean improvement
+of 1.44$\times$ over the strongest baseline per
+benchmark. The improvements are particularly pronounced
+on DCT and KMeans. At 90\% retention, DCT achieves
+a gain of 1.88$\times$, compared with 1.21$\times$
+for the strongest baseline. On KMeans at 80\% retention,
+ApproxPilot-SE achieves 299.99$\times$, whereas
+ApproxPilot and ApproxGNN achieve 1.22$\times$ and
+8.43$\times$, respectively. These results show that
+the proposed self-evolving exploration can identify
+high-benefit configurations that are not recovered
+by the baseline searches under the same evaluation
+protocol.
+
+\textit{Analysis of the KMeans configuration:}
+The exceptionally high PPA-product gain on KMeans
+originates from a highly simplified approximate
+multiplication implementation used in a squaring
+operation. The number of distinct output values
+is reduced from 256 to 12, with additional output
+bits fixed. This simplification enables logic
+synthesis to eliminate substantial portions of
+the original arithmetic circuitry, reducing both
+area and power by more than 80\%.
+
+KMeans assigns pixels to clusters primarily by
+comparing their distances to the cluster centers,
+rather than requiring exact numerical distance
+values. Consequently, substantial arithmetic
+simplification can preserve many classification
+decisions. Evaluation on 192 independent test
+images shows that approximately 91\% of pixel
+assignments agree with the exact implementation,
+with a mean SSIM of 0.8033. Thus, the selected
+configuration satisfies the 80\% average
+SSIM-retention requirement while achieving a
+299.99$\times$ PPA-product gain. This result
+illustrates the ability of ApproxPilot-SE to
+discover advantageous arithmetic configurations
+that are difficult to identify through the
+baseline exploration strategies.
+
+
 
 \noindent\textit{DCT under tighter accuracy constraints:}
-On DCT at 90\% retention, ApproxPilot-SE reaches 13.81$\times$ the exact-design HV, compared with 4.34$\times$ for ApproxPilot and 3.95$\times$ for ApproxGNN. This is 3.18$\times$ the stronger baseline. At 99\% retention, ApproxPilot-SE still reaches 10.25$\times$ the exact-design HV and 8.99$\times$ the stronger baseline. The latter ratio partly reflects that both baselines are close to the exact-only reference. The DCT ablations in Section~\ref{sec:optimization_analysis} show that removing iterative feedback, guided selection, or local latency calibration reduces final HV at 90\% retention. These results support the contribution of those mechanisms on DCT. The comparison alone does not isolate their effects at 99\%.
+On DCT at 90\% retention, ApproxPilot-SE achieves a maximum verified PPA-product gain of 1.88$\times$, compared with 1.16$\times$ for ApproxPilot and 1.21$\times$ for ApproxGNN. This represents a 1.55$\times$ improvement over the stronger baseline. At 99\% retention, ApproxPilot-SE still achieves a gain of 1.73$\times$, while both baselines remain at the exact-design reference of 1.00$\times$. The DCT ablations in Section~\ref{sec:optimization_analysis} show that removing iterative feedback, guided selection, or local latency calibration reduces the maximum verified PPA-product gain at 90\% retention. These results support the contribution of those mechanisms on DCT. The comparison alone does not isolate their effects at 99\%.
+
 
 
 
@@ -236,12 +319,17 @@ On DCT at 90\% retention, ApproxPilot-SE reaches 13.81$\times$ the exact-design 
 
 
 \subsubsection{DCT Pareto Frontiers}
-To show the trade-offs behind the aggregate HV results, Fig.~\ref{fig:measured_pareto} plots the measured DCT candidates and their two-dimensional Pareto fronts for area, power, and latency versus SSIM retention. Each hardware metric is normalized to the exact design, so values below 1 indicate a reduction.
+To illustrate the hardware trade-offs underlying the maximum PPA-product gains, Fig.~\ref{fig:measured_pareto} plots the measured DCT candidates and their two-dimensional Pareto fronts for area, power, and latency versus SSIM retention. Each hardware metric is normalized to the exact design, so values below 1 indicate a reduction.
 
 
 
 
-The area and power projections show that ApproxPilot-SE can retain hardware savings over a range of quality levels, including near the exact design's SSIM. The latency projection likewise includes several ApproxPilot-SE candidates below the exact-design latency at high retention, where many baseline candidates remain at or above that reference. The scatter also shows that not every candidate improves every objective. These projections illustrate individual trade-offs within the final measured sets. Table~\ref{tab:hv_gain} evaluates area, power, and latency jointly under each SSIM constraint.
+The area and power projections show that ApproxPilot-SE can retain hardware savings over a range of quality levels, including near the exact design's SSIM. The latency projection likewise includes several ApproxPilot-SE candidates below the exact-design latency at high retention, where many baseline candidates remain at or above that reference. The scatter also shows that not every candidate improves every objective. 
+These projections illustrate individual hardware
+trade-offs within the final measured sets, while
+Table~\ref{tab:hv_gain} reports the maximum
+verified PPA-product gain under each SSIM constraint.
+
 
 
 
@@ -263,7 +351,7 @@ The effectiveness of surrogate-assisted DSE depends not only on optimization qua
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.9\columnwidth]{figures/Fig3_DCT_Data_Efficiency.pdf}
+\includegraphics[width=0.9\columnwidth]{figures/TCAD_results_reference_palette_PDF/Fig3_data_efficiency.pdf}
 \caption{End-to-end data efficiency on DCT under 90\% SSIM retention. Relative HV is computed from ground-truth-verified final designs.}
 \label{fig:end_to_end_sample_efficiency}
 \end{figure}
@@ -302,12 +390,15 @@ Training labels & ApproxPilot & ApproxGNN & ApproxPilot-SE \\
 
 \begin{figure}[t]
     \centering
-    \includegraphics[width=\columnwidth]{figures/Fig4_DCT_Runtime.pdf}
-    \caption{End-to-end runtime breakdown on DCT with (a) 512 and (b) 4096 training configurations.}
+    \includegraphics[width=\columnwidth]{figures/TCAD_results_reference_palette_PDF/Fig4_runtime_breakdown.pdf}
+    \caption{End-to-end runtime comparison of ApproxPilot-SE, ApproxPilot, and ApproxGNN on DCT with (a) 512 and (b) 4096 training configurations. Stacked bars show the time spent on data acquisition, initial training, DSE, and other overhead.}
+
     \label{fig:runtime_breakdown}
 \end{figure}
 
-At the two budgets with detailed runtime breakdowns, data acquisition accounts for approximately 86\%--93\% of end-to-end runtime across the methods. ApproxPilot-SE has a runtime comparable to ApproxPilot and lower than ApproxGNN across all five evaluated budgets. Paired with the data-efficiency results, these timings show higher verified HV for roughly the same runtime as ApproxPilot across the evaluated training budgets.
+At the two budgets with detailed runtime breakdowns, data acquisition accounts for approximately 86\%--93\% of end-to-end runtime across the methods. ApproxPilot-SE has a runtime comparable to ApproxPilot and lower than ApproxGNN across all five evaluated budgets. 
+These results demonstrate that ApproxPilot-SE maintains a runtime comparable to ApproxPilot while remaining faster than ApproxGNN, despite incorporating iterative surrogate updates and measured-reference calibration.
+
 
 
 
@@ -323,49 +414,62 @@ At the two budgets with detailed runtime breakdowns, data acquisition accounts f
 
 
 \subsubsection{End-to-End Ablation}
-Table~\ref{tab:optimization_analysis} compares the full framework at 90\% SSIM retention with three variants: one-shot surrogate training, random feedback selection, and search without local latency calibration. Relative HV measures each mechanism's contribution to the final verified design set. All variants use a total budget of 720 labeled target configurations and independently evaluate 100 final candidates. The full framework starts with 540 configurations and acquires 90 additional labels in each of two feedback rounds.  The one-shot variant instead obtains 720 randomly sampled target training configurations, and trains its surrogates once using the corresponding training split. Random Selection retains the same feedback schedule but replaces Pareto-guided acquisition with random sampling, while No Calibration disables local latency calibration.
 
-Compared with one-shot training, iterative feedback improves relative HV on three of five benchmarks, with the largest absolute increase on KMeans (23.37$\times$ to 39.63$\times$). Guided selection outperforms random selection on DCT, Sobel, and KMeans. On Sobel it raises relative HV from 11.45$\times$ to 16.06$\times$. Local calibration improves final relative HV on four of five benchmarks, including DCT (11.48$\times$ to 13.81$\times$) and Gaussian (30.12$\times$ to 33.49$\times$). Some variants perform better on individual benchmarks, so the benefit of each mechanism depends on the workload. These results assess design selection quality. They do not directly measure latency prediction error.
+Table~\ref{tab:optimization_analysis} evaluates the contributions of three optimization mechanisms at 90\% SSIM retention: iterative feedback, Pareto-guided selection, and local latency calibration. All variants use a total budget of 720 labeled target configurations and select 100 final candidates for independent verification.
+
+The one-shot variant trains its surrogates once using 720 randomly sampled configurations. Random Selection retains the feedback schedule but replaces Pareto-guided acquisition with random sampling, while No Calibration disables measured-reference latency correction.
+
+The results show that the three mechanisms contribute differently across benchmarks. Iterative feedback improves the maximum verified PPA-product gain on DCT, Sobel, and KMeans. The most pronounced improvement occurs on KMeans, where the gain increases from 2.631 to 4.518. Pareto-guided selection achieves higher gains than random selection on four of the five benchmarks, including Sobel and KMeans.
+
+Local latency calibration improves the optimization outcome on DCT, Laplace, and KMeans. On DCT, the full framework increases the gain from 1.570 without calibration to 1.883. Some ablation variants achieve higher gains on individual benchmarks, reflecting workload-dependent effects of the optimization mechanisms. These results examine their influence on final design selection, while Table~VI directly evaluates the contribution of latency calibration to prediction accuracy.
+
 
 \begin{table}[t]
 \centering
-\caption{Optimization mechanism analysis at 90\% SSIM retention. Values are relative PPA HV ($\times$ Exact).}
+\caption{Optimization mechanism analysis at 90\% SSIM retention. Values are maximum verified PPA-product gains.}
 \label{tab:optimization_analysis}
 \footnotesize
-\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llcc@{}}
 \toprule
-\textbf{Mechanism} & \textbf{Benchmark} &
-\textbf{Full} & \textbf{Variant} \\
+Mechanism & Benchmark & Full & Variant \\
 \midrule
+
 \multirow{5}{*}{\shortstack[l]{Iterative\\Feedback}}
-& DCT      & \textbf{13.81} & 12.20 \\
-& Laplace  & 32.97 & \textbf{33.70} \\
-& Sobel    & 16.06 & \textbf{16.30} \\
-& Gaussian & \textbf{33.49} & 33.31 \\
-& KMeans   & \textbf{39.63} & 23.37 \\
+& DCT      & \textbf{1.883} & 1.833 \\
+& Laplace  & 3.260 & \textbf{3.419} \\
+& Sobel    & \textbf{2.063} & 2.059 \\
+& Gaussian & 3.172 & \textbf{3.557} \\
+& KMeans   & \textbf{4.518} & 2.631 \\
 \midrule
+
 \multirow{5}{*}{\shortstack[l]{Pareto-guided\\Selection}}
-& DCT      & \textbf{13.81} & 11.93 \\
-& Laplace  & 32.97 & \textbf{38.18} \\
-& Sobel    & \textbf{16.06} & 11.45 \\
-& Gaussian & 33.49 & \textbf{33.68} \\
-& KMeans   & \textbf{39.63} & 32.45 \\
+& DCT      & \textbf{1.883} & 1.817 \\
+& Laplace  & 3.260 & \textbf{4.172} \\
+& Sobel    & \textbf{2.063} & 1.669 \\
+& Gaussian & \textbf{3.172} & 2.965 \\
+& KMeans   & \textbf{4.518} & 3.550 \\
 \midrule
+
 \multirow{5}{*}{\shortstack[l]{Local Latency\\Calibration}}
-& DCT      & \textbf{13.81} & 11.48 \\
-& Laplace  & \textbf{32.97} & 29.97 \\
-& Sobel    & 16.06 & \textbf{16.20} \\
-& Gaussian & \textbf{33.49} & 30.12 \\
-& KMeans   & \textbf{39.63} & 39.28 \\
+& DCT      & \textbf{1.883} & 1.570 \\
+& Laplace  & \textbf{3.260} & 3.145 \\
+& Sobel    & 2.063 & \textbf{2.078} \\
+& Gaussian & 3.172 & \textbf{3.253} \\
+& KMeans   & \textbf{4.518} & 4.465 \\
 \bottomrule
 \end{tabular*}
 
 \vspace{2pt}
-\parbox{\columnwidth}{\footnotesize
-\textit{Note:} The variants are One-shot, Random Selection,
-and No Calibration for the three mechanisms, respectively.
-Bold indicates the higher value in each comparison.
+\parbox{\columnwidth}{%
+\footnotesize\raggedright
+\textit{Note:} The variants are One-shot,
+Random Selection, and No Calibration for the
+three mechanisms, respectively. Values are
+computed from available valid ground-truth
+measurements of final candidates. Bold indicates
+the higher value in each comparison.
 }
 \end{table}
 
@@ -401,17 +505,19 @@ Path-aware          & On  & 0.1964 & 0.2732 & 0.8683 \\
 
 
 
-\subsubsection{Parameter Sensitivity}
-We examine two choices that control feedback on DCT: the fraction of evaluations allocated to the predicted accuracy boundary and the number of newly evaluated configurations per feedback round. Fig.~\ref{fig:feedback_sensitivity} shows the results under a fixed budget of 720 training configurations. Varying the boundary-sampling ratio from 0\% to 40\% yields relative HV values of 13.94$\times$, 13.81$\times$, and 14.20$\times$ at 0\%, 20\%, and 40\%, respectively. The relatively small differences indicate that the optimization quality is not highly sensitive to the boundary-sampling ratio within the evaluated range.
 
- For the feedback schedule, the initial training pool contains 540 configurations, and the remaining 180 evaluations are distributed across feedback rounds. The additional 60 validation configurations are excluded from this budget. Batch sizes of 45, 90, and 180 correspond to four, two, and one feedback rounds, respectively. The batch size of 90 achieves the highest relative HV (13.81$\times$), compared with 13.11$\times$ at 45 and 13.47$\times$ at 180. These results indicate that an intermediate feedback batch size provides a favorable balance between the frequency of surrogate updates and the number of new measurements acquired per round.
+\subsubsection{Parameter Sensitivity}
+We examine two choices that control feedback on DCT: the fraction of evaluations allocated to the predicted accuracy boundary and the number of newly evaluated configurations per feedback round. Fig.~\ref{fig:feedback_sensitivity} shows the maximum verified PPA-product gains at 90\% SSIM retention under a fixed budget of 720 training configurations. Varying the boundary-sampling ratio from 0\% to 40\% yields gains of 1.879$\times$, 1.883$\times$, and 1.946$\times$ at 0\%, 20\%, and 40\%, respectively. The relatively small differences indicate that the optimization quality is not highly sensitive to the boundary-sampling ratio within the evaluated range.
+
+For the feedback schedule, the initial training pool contains 540 configurations, and the remaining 180 evaluations are distributed across feedback rounds. The additional 60 validation configurations are excluded from this budget. Batch sizes of 45, 90, and 180 correspond to four, two, and one feedback rounds, respectively. The batch size of 90 achieves the highest PPA-product gain (1.883$\times$), compared with 1.818$\times$ at 45 and 1.829$\times$ at 180. These results indicate that an intermediate feedback batch size provides a favorable balance between the frequency of surrogate updates and the number of new measurements acquired per round.
+
 
 
 
 
 \begin{figure}[t]
     \centering
-    \includegraphics[width=\columnwidth]{figures/Fig5_DCT_Parameter_Sensitivity.pdf}
+    \includegraphics[width=\columnwidth]{figures/TCAD_results_reference_palette_PDF/Fig5_sensitivity_PPA_product_gain.pdf}
     \caption{Sensitivity of verified optimization quality on DCT to
     (a) boundary-sampling ratio and (b) feedback batch size under a fixed training-label budget.}
     \label{fig:feedback_sensitivity}

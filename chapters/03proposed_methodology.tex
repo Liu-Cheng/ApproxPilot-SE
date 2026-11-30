@@ -2,9 +2,13 @@
 \section{ApproxPilot-SE Framework}
 \label{sec:framework}
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
     \centering
-    \includegraphics[width=\textwidth]{figures/ApproxPilot_SE_Overview.pdf}
+    \includegraphics[
+        width=\textwidth,
+        trim=3cm 0cm 3cm 0cm,
+        clip
+    ]{figures/framework6.pdf}
     \caption{Overview of ApproxPilot-SE. Initial measurements train the PPA and accuracy GNNs and initialize calibration references. NSGA-III uses surrogate predictions, local latency calibration, and Pareto ranking to collect candidates for real evaluation. New measurements update both models and references before search resumes. When the feedback budget is exhausted, fixed models guide final search and verification, followed by constraint-based configuration selection.}
     \label{fig:framework}
 \end{figure*}

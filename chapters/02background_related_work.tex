@@ -6,10 +6,10 @@
 
 Automated approximate-accelerator design determines how approximation should be introduced while balancing hardware efficiency and application quality.
 Component libraries, including EvoApprox8b~\cite{mrazek2017evoapprox} and SMApproxLib~\cite{ullah2018smapproxlib}, provide arithmetic implementations with different error and hardware characteristics.
-Approximate adder designs, such as QuAd~\cite{hanif2017quad}, further investigate tradeoffs among accuracy, area, and delay.
+Approximate arithmetic designs further investigate tradeoffs among accuracy, area, and delay~\cite{hanif2017quad,du2023lozdam,du2026blade}.
 At the accelerator level, the optimization must decide where approximation is acceptable and how the selected implementations interact within the complete computation.
 ABACUS~\cite{nepal2014abacus} explores behavioral approximation transformations, whereas Circuit Carving~\cite{scarabottolo2018carving} derives inexact circuits by selectively removing portions of exact implementations.
-Approximate logic synthesis provides a broader set of circuit-level transformation techniques~\cite{scarabottolo2020als}.
+Approximate logic synthesis provides a broader set of circuit-level transformation techniques~\cite{scarabottolo2020als,qian2021alsloop}.
 Library-based methods instead search over assignments of approximate arithmetic components.
 AutoAx~\cite{mrazek2019autoax} combines learned cost and quality predictors with automated configuration search.
 ENAP~\cite{dou2023enap} reduces the approximate-configuration search space through number-aware pruning, while FPAX~\cite{duo2024fpax} exploits prior knowledge to accelerate DSE.
@@ -19,8 +19,7 @@ ApproxFPGAs~\cite{prabakaran2020approxfpgas} investigates the use of ASIC-orient
 Other approaches improve the efficiency of approximation under hardware and error constraints.
 HEDALS~\cite{meng2023hedals} addresses delay-driven approximate logic synthesis, while AccALS 2.0~\cite{wang2025accals2} accelerates approximation through the simultaneous selection of multiple local changes.
 Simulation-guided synthesis has also been investigated under maximum-error constraints~\cite{meng2026simulation}.
-For neural-network accelerators, approximate multipliers and formal-property-based exploration support hardware--accuracy tradeoffs~\cite{ansari2020approxmult,spantidi2022energy}.
-Recent work further extends accuracy-constrained co-optimization to approximate digital computing-in-memory architectures~\cite{zhou2026openacmv2}.
+For application-specific accelerators, approximate arithmetic and alternative computing architectures support hardware--accuracy tradeoffs~\cite{ansari2020approxmult,spantidi2022energy,liu2024timingcnna,hu2024osca,zhang2025flash}.
 
 Learning-based frameworks further exploit circuit structure.
 ApproxPilot~\cite{zhang2025approxpilot} uses accelerator graphs to predict PPA and application quality and incorporates critical-path supervision into delay modeling.

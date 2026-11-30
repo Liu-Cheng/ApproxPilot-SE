@@ -74,7 +74,7 @@ and used for latency prediction without requiring explicit critical-path labels.
 \subsection{Application Accuracy Surrogate}
 \label{subsec:accuracy}
 
-Application-level accuracy depends on how approximation errors propagate through the accelerator. To capture this relationship, we use a separate five-layer GraphSAGE encoder with a hidden dimension of 128. GraphSAGE aggregates neighboring node features on $G_S$. Stacking these layers allows an operation's representation to incorporate approximation-related information from multiple hops in the application graph. This branch uses the arithmetic-error features introduced above to learn how the selected units affect the application output.
+Application-level accuracy depends on how approximation errors propagate through the accelerator. To capture this relationship, we use a separate five-layer GraphSAGE encoder~\cite{hamilton2017graphsage} with a hidden dimension of 128. GraphSAGE aggregates neighboring node features on $G_S$. Stacking these layers allows an operation's representation to incorporate approximation-related information from multiple hops in the application graph. This branch uses the arithmetic-error features introduced above to learn how the selected units affect the application output.
 
 For a given configuration $\mathbf{x}$, the model predicts SSIM for each evaluation image. The configuration-level accuracy is obtained by averaging these predictions:
 \begin{equation}
