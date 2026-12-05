@@ -4,18 +4,14 @@
 \IEEEPARstart{A}{pproximate} computing exploits application error tolerance to improve hardware power, performance, and area (PPA) while preserving acceptable output quality~\cite{jiang2020approxarith,que2023approxsurvey,xu2016approxsurvey}.
 Optimizing a domain-specific accelerator through arithmetic approximation involves replacing various arithmetic units with the most appropriate implementations from approximate-component libraries~\cite{mrazek2017evoapprox,ullah2018smapproxlib,mrazek2019autoax}.
 The design decisions include which arithmetic sites should remain exact, which should be approximated, and which implementation should be assigned to each approximated site.
-These choices are coupled: local errors propagate through the computation, while logic synthesis and interactions along circuit paths determine the hardware cost of the complete design.
-The optimization objective is therefore to identify arithmetic-unit assignments that improve accelerator PPA while satisfying application-quality constraints.
-Selecting units solely from their individual error and cost characteristics does not establish the best accelerator-level PPA--quality tradeoff.
+These choices are coupled. Local errors propagate through the computation, while logic synthesis and interactions along circuit paths determine the hardware cost of the complete design.
+The optimization objective is therefore to identify arithmetic-unit assignments that improve accelerator PPA while satisfying output quality constraints.
+Selecting units solely from their individual error and cost characteristics does not establish the best accelerator-level tradeoff between PPA and output quality.
 
-The number of possible assignments grows combinatorially with the number of configurable sites and available implementations.
-In our evaluation, DCT and Laplace contain 76 and 60 configurable sites, with initial design spaces of approximately $3.26\times10^{91}$ and $1.77\times10^{72}$ configurations, respectively.
-Exploring such spaces requires distinguishing promising designs without synthesizing and executing every candidate.
-Yet the PPA and application quality needed to make these decisions are themselves expensive to obtain: logic synthesis evaluates hardware cost, and application execution measures the quality impact of the selected substitutions.
-Design space exploration (DSE) provides a means to optimize these assignments, but its practical effectiveness depends on how the limited evaluation budget is used.
+The design space grows combinatorially as configurable sites and available arithmetic implementations increase. In our evaluation, the discrete cosine transform (DCT) and Laplace accelerators contain 76 and 60 configurable sites, yielding initial design spaces of approximately $3.26\times10^{91}$ and $1.77\times10^{72}$ configurations, respectively. Given the high cost of logic synthesis and application execution, exhaustive evaluation is impractical. A key challenge in design space exploration (DSE) is therefore to identify promising configurations without explicitly evaluating every candidate.
 
 Surrogate models address this challenge by estimating hardware cost without running the complete hardware evaluation flow for every candidate.
-Beyond approximate computing, learned models have been developed for high-level synthesis performance prediction~\cite{wu2022hls_gnn}, RTL-level area, power, and timing prediction~\cite{xu2022sns}, and early-stage power estimation for FPGA designs~\cite{lin2022powergear}.
+Beyond approximate computing, learned models have been developed for high-level synthesis (HLS) performance prediction~\cite{wu2022hls_gnn}, register transfer level (RTL) prediction of area, power, and timing~\cite{xu2022sns}, and early-stage power estimation for field-programmable gate array (FPGA) designs~\cite{lin2022powergear}.
 These studies demonstrate the broader use of prediction models to reduce reliance on expensive synthesis and implementation evaluations.
 For approximate accelerators, the models must additionally estimate how arithmetic substitutions affect application quality.
 AutoAx~\cite{mrazek2019autoax} uses learned predictors to support automated exploration of approximate-component assignments.
@@ -27,38 +23,19 @@ Although pretraining costs can be amortized across targets, constructing the und
 Performing this work offline does not remove its contribution to the overall design effort.
 
 These costs motivate an approximate accelerator optimization strategy that begins with a limited labeled dataset and acquires additional measurements during DSE.
-The aim is to spend the evaluation budget on configurations that both offer useful PPA--quality tradeoffs and improve predictions for subsequent optimization.
+The aim is to spend the evaluation budget on configurations that both offer useful tradeoffs between PPA and output quality and improve predictions for subsequent optimization.
 The challenge is that early models may contain prediction bias that distorts candidate rankings and the apparent Pareto front.
 A promising predicted configuration may fail to deliver the expected PPA or output quality when evaluated, and repeatedly trusting such predictions can direct search toward misleading tradeoffs.
 Effective accelerator optimization must therefore support useful exploration before the surrogates are broadly accurate and obtain feedback that improves subsequent design decisions.
 
-To this end, we present ApproxPilot-SE, a framework for optimizing approximate accelerators via self-evolving DSE.
-Given a target accelerator and an approximate arithmetic-unit library, it searches for configurations that improve PPA under application-quality constraints while allocating measurements to surrogate learning and design evaluation.
-Starting from a limited set of measured configurations, configuration-aware GNNs predict accelerator PPA and application quality to guide multiobjective search.
-To support early optimization with imperfect models, the framework retrieves similar measured configurations and uses their prediction residuals to calibrate latency estimates.
-This local correction anchors predictions to available measurements and can cancel a shared prediction-bias component when nearby configurations exhibit similar errors.
-A path-aware readout supports the underlying latency model by preserving directed circuit dependencies without requiring explicit critical-path labels.
-
-During DSE, promising configurations on the predicted Pareto front are selected for logic synthesis and application-quality evaluation.
-These measurements establish the actual hardware cost and output quality of important candidate designs, reducing reliance on their predicted performance.
-The evaluated configurations expand both the surrogate training dataset and the latency-calibration reference set.
-The updated models and references then guide the next search round.
-In this loop, search determines where new measurements are acquired, and the measurements reshape the predictions used by subsequent search.
-This coupling makes the optimization process self-evolving: surrogate learning and DSE co-evolve as newly measured configurations refine both the models and calibration references used in later search rounds.
-The purpose of this feedback is to identify better approximate accelerator configurations within the available evaluation budget.
+To this end, we present ApproxPilot-SE, a framework for optimizing approximate accelerators under a limited evaluation budget. Starting with a small set of evaluated configurations, it employs configuration-aware GNNs to predict PPA and output quality. To improve latency prediction, it combines a path-aware readout with local residual calibration using similar measured configurations. During exploration, promising candidates from the predicted Pareto front and those near the quality threshold are selected for logic synthesis and application execution. The resulting measurements update both the surrogate models and calibration references, enabling surrogate learning and DSE to co-evolve toward better accelerator configurations.
 
 The main contributions of this work are summarized as follows:
 \begin{itemize}
-    \item We present ApproxPilot-SE for approximate accelerator optimization under application-quality constraints and a limited evaluation budget. Its self-evolving DSE couples multiobjective search with Pareto-guided evaluation and iterative surrogate retraining, directing new measurements toward promising arithmetic-unit configurations and refining the predictions that guide subsequent optimization.
+    \item We introduce ApproxPilot-SE for approximate accelerator optimization under output quality constraints and a limited evaluation budget. Its self-evolving DSE couples multiobjective search with Pareto-guided evaluation and iterative surrogate retraining, directing new measurements toward promising arithmetic-unit configurations and refining the predictions that guide subsequent optimization.
 
-    \item We combine measured-reference latency calibration with iterative surrogate learning to support accelerator optimization when training data are limited. ApproxPilot-SE retrieves nearby evaluated configurations and uses their prediction residuals to correct latency estimates without an additional learned correction model. Newly acquired measurements improve both the surrogate training set and the calibration reference set, while a path-aware readout provides structural support for latency prediction.
+    \item We develop a latency calibration method for accelerator optimization with limited training data. The method uses prediction residuals from similar evaluated configurations to correct latency estimates without training a separate correction model. Newly evaluated configurations expand both the surrogate training set and the calibration reference set. The latency surrogate uses a path-aware readout to preserve directed circuit dependencies.
 
-    \item With 720 training configurations per method,
-    ApproxPilot-SE achieves the highest verified PPA-product
-    gain in 22 of 25 benchmark--quality settings. At 90\%
-    structural similarity index (SSIM) retention, it improves
-    the maximum PPA-product gain by a factor of 1.44
-    relative to the strongest baseline per benchmark
-    (geometric mean across five benchmarks).
+    \item ApproxPilot-SE achieves the highest verified PPA product gain in 22 of 25 experimental settings across five accelerator benchmarks with 720 training configurations per method. At 90\% structural similarity index (SSIM) retention, the geometric mean of its gain relative to the strongest baseline for each benchmark is 1.44. On DCT, ApproxPilot-SE achieves superior optimization results in 3.66 hours compared with 47.40 and 67.50 hours for the two baselines, using only one-sixteenth as many training configurations.
 
 \end{itemize}

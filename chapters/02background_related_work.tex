@@ -1,75 +1,26 @@
-
 \section{Related Work}
 \label{sec:related}
 
 \subsection{Automated Optimization of Approximate Accelerators}
 
-Automated approximate-accelerator design determines how approximation should be introduced while balancing hardware efficiency and application quality.
-Component libraries, including EvoApprox8b~\cite{mrazek2017evoapprox} and SMApproxLib~\cite{ullah2018smapproxlib}, provide arithmetic implementations with different error and hardware characteristics.
-Approximate arithmetic designs further investigate tradeoffs among accuracy, area, and delay~\cite{hanif2017quad,du2023lozdam,du2026blade}.
-At the accelerator level, the optimization must decide where approximation is acceptable and how the selected implementations interact within the complete computation.
-ABACUS~\cite{nepal2014abacus} explores behavioral approximation transformations, whereas Circuit Carving~\cite{scarabottolo2018carving} derives inexact circuits by selectively removing portions of exact implementations.
-Approximate logic synthesis provides a broader set of circuit-level transformation techniques~\cite{scarabottolo2020als,qian2021alsloop}.
-Library-based methods instead search over assignments of approximate arithmetic components.
-AutoAx~\cite{mrazek2019autoax} combines learned cost and quality predictors with automated configuration search.
-ENAP~\cite{dou2023enap} reduces the approximate-configuration search space through number-aware pruning, while FPAX~\cite{duo2024fpax} exploits prior knowledge to accelerate DSE.
-AxHLS~\cite{castrogodinez2020axhls} integrates approximate functional units into high-level synthesis (HLS), using analytical models to estimate resources and accuracy.
-ApproxFPGAs~\cite{prabakaran2020approxfpgas} investigates the use of ASIC-oriented approximate components in FPGA systems, while Xel-FPGAs~\cite{prabakaran2023xelfpgas} adopts a multistage flow from arithmetic components to approximate functional modules and accelerator optimization.
+Automated optimization of approximate accelerators aims to improve hardware efficiency while preserving acceptable output quality. Component libraries such as EvoApprox8b~\cite{mrazek2017evoapprox} and SMApproxLib~\cite{ullah2018smapproxlib} provide arithmetic implementations with diverse hardware and error characteristics. Behavioral approximation and approximate logic synthesis reduce hardware cost by modifying operations or circuit structures~\cite{nepal2014abacus,scarabottolo2018carving,scarabottolo2020als,qian2021alsloop}, while methods based on component libraries optimize the assignment of available arithmetic implementations.
 
-Other approaches improve the efficiency of approximation under hardware and error constraints.
-HEDALS~\cite{meng2023hedals} addresses delay-driven approximate logic synthesis, while AccALS 2.0~\cite{wang2025accals2} accelerates approximation through the simultaneous selection of multiple local changes.
-Simulation-guided synthesis has also been investigated under maximum-error constraints~\cite{meng2026simulation}.
-For application-specific accelerators, approximate arithmetic and alternative computing architectures support hardware--accuracy tradeoffs~\cite{ansari2020approxmult,spantidi2022energy,liu2024timingcnna,hu2024osca,zhang2025flash}.
+AutoAx~\cite{mrazek2019autoax} combines learned cost and quality predictors with automated configuration search. ENAP~\cite{dou2023enap} reduces the design space through number-aware pruning, while FPAX~\cite{duo2024fpax} exploits prior knowledge to accelerate exploration. AxHLS~\cite{castrogodinez2020axhls} integrates approximate functional units into HLS and estimates resource use and accuracy through analytical models. ApproxFPGAs~\cite{prabakaran2020approxfpgas} adapts approximate arithmetic components designed for application-specific integrated circuits (ASICs) to FPGA systems, while Xel-FPGAs~\cite{prabakaran2023xelfpgas} extends approximation exploration to functional modules and complete accelerators. Other studies investigate tradeoffs between hardware efficiency and output quality through approximate arithmetic and alternative computing architectures~\cite{ansari2020approxmult,spantidi2022energy,liu2024timingcnna,hu2024osca,zhang2025flash,du2023lozdam,du2026blade}. For optimization based on component libraries, the interaction among selected arithmetic implementations necessitates evaluation at the accelerator level. The effective selection of configurations for evaluation is therefore essential when the evaluation budget is limited.
 
-Learning-based frameworks further exploit circuit structure.
-ApproxPilot~\cite{zhang2025approxpilot} uses accelerator graphs to predict PPA and application quality and incorporates critical-path supervision into delay modeling.
-ApproxGNN~\cite{vlcek2025approxgnn} learns gate-level component embeddings and transfers predictive models across related accelerator structures.
-These approaches address complementary aspects of automated approximation: design transformation, component assignment, synthesis integration, structural prediction, and representation reuse.
-However, a larger component-assignment space increases the difficulty of identifying useful PPA--quality tradeoffs, and predictive evaluation still depends on the training data available for the target problem.
-The relevant question for this work is how measured configurations can support both reliable exploration and continued model improvement under a limited evaluation budget.
+\subsection{Search Strategies for Design Space Exploration}
 
-\subsection{Surrogate-Assisted Design Space Exploration}
+Surrogate-assisted DSE uses predictions to screen candidate configurations before expensive evaluation. AutoAx and ApproxPilot train predictors before the main search and use them to score a larger set of candidates~\cite{mrazek2019autoax,zhang2025approxpilot}. The reliability of this approach depends on how well the initial training data represent the configurations encountered during search. Prediction errors in poorly represented regions can distort the predicted Pareto front and affect which candidates are selected.
 
-Surrogate-assisted DSE reduces evaluation cost by using predictive models to rank candidate designs and identify configurations for expensive evaluation.
-In a train-then-search workflow, a model is constructed before the main optimization and subsequently used to score a much larger set of candidates, as in AutoAx and ApproxPilot~\cite{mrazek2019autoax,zhang2025approxpilot}.
-This organization makes search efficient, but its decisions depend on the coverage and accuracy of the initial model.
-When the search concentrates on regions poorly represented in the training data, prediction errors can distort the apparent Pareto front and the selection of promising designs.
+Sequential optimization alternates candidate selection, evaluation, and model updates. ParEGO~\cite{knowles2006parego} uses scalarization and expected improvement to select evaluations for expensive multiobjective problems. HyperMapper~\cite{nardi2019hypermapper} combines objective regression with feasibility classification to guide search under constraints. TuRBO~\cite{eriksson2019turbo} concentrates evaluations using local models and adaptive trust regions.
 
-Sequential optimization instead alternates candidate selection, real evaluation, and surrogate updates.
-ParEGO~\cite{knowles2006parego} uses scalarization and expected improvement for expensive multiobjective optimization, while HyperMapper~\cite{nardi2019hypermapper} combines objective regression with feasibility classification for constrained design spaces.
-TuRBO~\cite{eriksson2019turbo} uses local models and adaptive trust regions to concentrate evaluations.
-For hardware DSE, Reagen et al.~\cite{reagen2017bayesopt} apply Bayesian optimization to accelerator design, and BOOM-Explorer~\cite{bai2021boomexplorer} combines active learning with multiobjective Bayesian optimization for processor microarchitectures.
-ARS-Flow and ARS-Flow 2.0~\cite{huang2024arsflow,huang2025arsflow2} use active learning and Pareto-region resampling for accelerator-rich systems.
-Together, these studies motivate selecting measurements according to optimization progress rather than relying exclusively on a fixed initial dataset.
+For hardware DSE, Reagen \textit{et al.}~\cite{reagen2017bayesopt} apply Bayesian optimization to accelerator design. BOOM-Explorer~\cite{bai2021boomexplorer} combines active learning with multiobjective Bayesian optimization for processor microarchitectures. ARS-Flow and ARS-Flow 2.0~\cite{huang2024arsflow,huang2025arsflow2} use active learning and resampling near the Pareto front for systems with multiple accelerators. These studies show how the progress of the search can inform subsequent evaluations. For approximate accelerators, this raises the question of how to use those evaluations to improve predictions for similar configurations while the labeled dataset is still small.
 
-The surrogate implementation provides another important distinction.
-AutoAx uses random forests over engineered component features~\cite{mrazek2019autoax}, offering inexpensive configuration-level prediction whose expressiveness depends on the structural and error information encoded in the inputs.
-Gaussian-process models support acquisition decisions through predictive distributions~\cite{knowles2006parego,eriksson2019turbo,bai2021boomexplorer}, but their suitability depends on the design representation and covariance assumptions.
-GNNs explicitly incorporate circuit connectivity.
-ApproxPilot~\cite{zhang2025approxpilot} combines arithmetic-unit properties and error descriptors with accelerator topology and uses critical-path supervision for delay prediction.
-ApproxGNN~\cite{vlcek2025approxgnn} learns gate-level component embeddings for transfer across related accelerator structures.
-Such structural representations capture interactions beyond aggregate component statistics, while their predictive accuracy still depends on the available labeled designs and the relationship between training and target configurations.
+\subsection{Surrogate Models and Calibration}
 
-Hardware-cost predictors illustrate how these representations can be tailored to different objectives.
-Graph-based models have been developed for HLS performance~\cite{wu2022hls_gnn}, RTL-level PPA~\cite{xu2022sns}, and FPGA power estimation~\cite{lin2022powergear}.
-Operation-delay and pre-routing timing models incorporate dependencies relevant to signal propagation~\cite{ustun2020delay,guo2022timingpredict}, while arithmetic-error features support application-accuracy prediction~\cite{mo2024errorfeatures}.
-These studies reduce repeated synthesis and implementation effort, but accurate prediction alone is a different objective from identifying the best hardware--quality tradeoffs with a limited measurement budget.
+Surrogate models differ in how they represent candidate designs. AutoAx uses random forests with engineered component features~\cite{mrazek2019autoax}, so its predictions depend on the structural and error information encoded in those features. Gaussian process models provide predictive distributions that can guide candidate selection~\cite{knowles2006parego,eriksson2019turbo,bai2021boomexplorer}. Graph neural networks explicitly represent circuit connectivity. ApproxPilot~\cite{zhang2025approxpilot} combines arithmetic unit properties and error descriptors with accelerator topology and uses critical path supervision for delay prediction. ApproxGNN~\cite{vlcek2025approxgnn} learns gate-level component embeddings to transfer predictors across related accelerator structures. The accuracy of these models in newly explored regions still depends on the available labeled configurations.
 
-Approximation-specific error modeling provides complementary information for evaluating candidate designs.
-LEVAX~\cite{jiao2020levax} develops input-aware error modeling for voltage-scaled functional units.
-VECBEE~\cite{su2022vecbee} improves batch error estimation for approximate logic synthesis, while formal methods address maximum-error estimation~\cite{scarabottolo2022formal}.
-High-level error estimation has also been investigated for approximate-computing DSE~\cite{vaeztourshizi2023error}.
-Recent GNN-based work extends hardware-cost prediction to power estimation for approximate logic synthesis~\cite{li2026powergap}.
-These methods highlight the importance of objective-specific modeling, although predicting individual metrics does not itself determine which configurations should receive additional ground-truth evaluation.
+Hardware and error predictors also use information specific to the quantity being estimated. Graph models have been used to predict HLS performance, RTL-level PPA, and FPGA power~\cite{wu2022hls_gnn,xu2022sns,lin2022powergear}. Operation delay and timing models account for dependencies relevant to signal propagation~\cite{ustun2020delay,guo2022timingpredict}. For approximate designs, arithmetic error features support application accuracy prediction~\cite{mo2024errorfeatures}. Formal analysis and high-level error estimation address error prediction for approximate logic synthesis and DSE, respectively~\cite{scarabottolo2022formal,vaeztourshizi2023error}. Graph models have also been used to estimate power in approximate logic synthesis~\cite{li2026powergap}.
 
-Model adaptation and calibration address discrepancies between predictions and target measurements.
-ApproxGNN investigates target-domain fine-tuning and a global additive correction for transferred quality predictions~\cite{vlcek2025approxgnn}.
-Fine-tuning adapts the learned mapping using target labels, whereas a uniform additive correction compensates for a shared shift without changing pairwise prediction differences.
-This distinction matters for DSE because candidate ranking depends on relative predictions, and prediction errors need not be uniform across the explored configurations.
+ApproxGNN investigates fine-tuning with target labels and a global additive correction for transferred quality predictions~\cite{vlcek2025approxgnn}. Fine-tuning updates the learned predictor using target data. A uniform additive correction adjusts its predictions by the same amount, so it leaves the ordering on that objective unchanged. When latency prediction errors vary across configurations, residuals from similar evaluated configurations provide a basis for local correction.
 
-AutoAx provides feature-based cost and quality prediction, while ApproxPilot adds circuit and path information. ApproxGNN supports transferable representations and calibration, and ARS-Flow 2.0 incorporates model updates during optimization.
-For the approximate-accelerator methods compared here, structural modeling and transfer improve predictive capability, but do not by themselves ensure reliable search with sparse target labels or adapt predictions to newly explored regions.
-Sequential hardware DSE provides useful sampling and update strategies, while leaving the question of how best to combine them with configuration-dependent correction for joint PPA and application-quality optimization.
-
-These observations motivate ApproxPilot-SE: a framework that supports exploration from limited initial data by combining similar-configuration retrieval and local latency calibration with Pareto-guided evaluation and iterative surrogate training.
-The same new measurements provide calibration references and training labels, coupling correction of current predictions with refinement of subsequent search models.
+Building on these studies, ApproxPilot-SE addresses approximate accelerator optimization through effective utilization of evaluation data. It integrates surrogate prediction, Pareto-guided candidate selection, and local latency calibration into an iterative DSE framework. By using search results to guide data acquisition and new measurements to improve subsequent predictions, ApproxPilot-SE enables surrogate learning and DSE to co-evolve toward better accelerator configurations under a limited evaluation budget.

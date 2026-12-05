@@ -1,35 +1,4 @@
-
-\section{Conclusion}
+ \section{Conclusion}
 \label{sec:conclusion}
 
-In this paper, we proposed ApproxPilot-SE, an automated approximate accelerator optimization framework. The framework couples multiobjective design space exploration with Pareto-guided acquisition of measured configurations and iterative surrogate retraining. It employs configuration-aware GNNs to predict hardware PPA and application quality, while incorporating path-aware readout and measured-reference local calibration for latency estimation. By integrating newly acquired measurements into both surrogate training and latency calibration, ApproxPilot-SE enables model learning and design exploration to evolve together, improving the utilization of limited ground-truth evaluations.
-
-
-Experiments on five domain-specific accelerators
-demonstrate the effectiveness of ApproxPilot-SE
-across different circuit structures and application-
-quality requirements. Using 720 training configurations
-per method, ApproxPilot-SE achieves the highest
-maximum verified PPA-product gain in 22 of 25
-benchmark--quality settings. At 90\% SSIM retention,
-it improves the maximum PPA-product gain by a factor
-of 1.44 over the strongest baseline per benchmark.
-On DCT, it achieves a gain of 1.88$\times$ at 90\%
-retention, compared with 1.21$\times$ for the
-strongest baseline. On KMeans, the framework
-identifies a highly optimized configuration
-with a 299.99$\times$ PPA-product gain while
-meeting the 80\% SSIM-retention constraint.
-
-These results demonstrate the benefits of
-incorporating newly measured configurations into
-surrogate updates, selecting optimization-relevant
-candidates for ground-truth evaluation, and
-combining path-aware latency modeling with local
-calibration. Together, these mechanisms enable
-ApproxPilot-SE to identify competitive
-PPA--accuracy trade-offs under limited
-ground-truth evaluation budgets.
-
-
-Further optimization analysis examines the contributions of iterative feedback, Pareto-guided selection, and configuration-aware latency estimation. The results demonstrate the benefits of incorporating newly measured configurations into surrogate updates, selecting optimization-relevant candidates for ground-truth evaluation, and exploiting circuit-path information together with local latency calibration. Together, these mechanisms enable ApproxPilot-SE to achieve competitive PPA--accuracy tradeoffs across diverse approximate accelerator design spaces with improved utilization of ground-truth evaluation data.
+We have presented ApproxPilot-SE, a framework for optimizing approximate accelerators under a limited evaluation budget. It combines Pareto-guided search with iterative model updates, using newly acquired measurements to improve surrogate predictions and latency calibration throughout exploration. Across five accelerators, ApproxPilot-SE achieved the highest verified PPA product gain in 22 of 25 settings with 720 training configurations per method. At 90\% SSIM retention, the geometric mean of its gain relative to the strongest baseline for each benchmark was 1.44$\times$. On DCT, it identified a design with higher PPA product gain in 3.66 h, compared with 47.40 and 67.50 h for the two baselines, while using only one-sixteenth as many training configurations at 90\% SSIM retention. On KMeans, it achieved a 299.99$\times$ gain over the exact design at 80\% SSIM retention. Future work will investigate how to adapt the feedback schedule to individual accelerators as new measurements become available.

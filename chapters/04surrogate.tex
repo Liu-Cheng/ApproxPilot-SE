@@ -1,4 +1,3 @@
-
 \section{Surrogate Models and Latency Calibration}
 \label{sec:surrogate_models}
 
@@ -7,157 +6,175 @@ ApproxPilot-SE uses two graph-based surrogates during DSE. The PPA surrogate lea
 \subsection{Configuration-Aware Graph Representation}
 \label{subsec:surrogate_graph_representation}
 
-Following ApproxPilot~\cite{zhang2025approxpilot}, the target accelerator is represented as a graph in which arithmetic operations are nodes and their dependencies are edges. Different configurations share the accelerator topology, while their node features change according to the selected arithmetic units. For a configuration $\mathbf{x}$, the two graph inputs are
+Following ApproxPilot~\cite{zhang2025approxpilot}, the target accelerator is represented as a graph in which arithmetic operations are nodes and their dependencies are edges. Different configurations share the accelerator topology, while their node features change according to the selected arithmetic units. For a configuration $\boldsymbol{x}$, the two graph inputs are
 \begin{equation}
-    G_k(\mathbf{x})
+    G_k(\boldsymbol{x})
     =
-    (V,E_k,X_k(\mathbf{x})),
-    \qquad k\in\{P,S\},
+    (\mathcal{V},\mathcal{E}_k,\boldsymbol{X}_k(\boldsymbol{x})),
+    \quad k\in\{\mathrm{PPA},\mathrm{ACC}\},
     \label{eq:se_graph}
 \end{equation}
-where $P$ and $S$ denote the PPA and accuracy branches, respectively. The node set $V$ represents arithmetic operations, $E_k$ describes their dependencies, and $X_k(\mathbf{x})$ contains the configuration-dependent features.
+where $k$ indexes the model branch, and $\mathrm{PPA}$ and $\mathrm{ACC}$ denote the PPA and application accuracy branches, respectively. The node set $\mathcal{V}$ represents arithmetic operations, $\mathcal{E}_k$ describes their dependencies, and the node feature matrix $\boldsymbol{X}_k(\boldsymbol{x})$ contains the configuration-dependent features.
 
 The two surrogate models use different graph structures and features to capture hardware cost and application accuracy. The PPA model uses circuit structure and unit-level hardware characteristics to predict area, power, and latency. The accuracy model additionally uses arithmetic error characteristics to estimate the effect of approximation on application outputs. Representative input features are summarized in Table~\ref{tab:node_features}.
 
-
 \begin{table}[t]
-\centering
-\caption{Representative node features used by the surrogate models.}
-\label{tab:node_features}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular}{p{0.20\columnwidth}p{0.25\columnwidth}p{0.43\columnwidth}}
-\toprule
-\textbf{Category} & \textbf{Node Feature} & \textbf{Description} \\
-\midrule
-\multirow{4}{*}{PPA}
-& Area & Area of the arithmetic unit \\
-& Power & Power of the arithmetic unit \\
-& Latency & Delay of the arithmetic unit \\
-& Compute Type & Operation type (add, sub, mul) \\
-\midrule
-\multirow{4}{*}{Accuracy}
-& MAE & Mean absolute error \\
-& MRE & Mean relative error \\
-& MSE & Mean squared error \\
-& WCE & Worst-case relative error \\
-\bottomrule
-\end{tabular}
+    \centering
+    \caption{Representative node features used by the surrogate models.}
+    \label{tab:node_features}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{
+        >{\raggedright\arraybackslash}p{0.20\columnwidth}
+        >{\centering\arraybackslash}p{0.25\columnwidth}
+        >{\centering\arraybackslash}p{0.43\columnwidth}
+    }
+        \toprule
+        \textbf{Category} & \textbf{Node Feature} & \textbf{Description} \\
+        \midrule
+        \multirow{4}{*}{PPA}
+            & Area & Area of the arithmetic unit \\
+            & Power & Power of the arithmetic unit \\
+            & Latency & Delay of the arithmetic unit \\
+            & Compute Type & Operation type (add, sub, mul) \\
+        \midrule
+        \multirow{4}{*}{Accuracy}
+            & MAE & Mean absolute error \\
+            & MRE & Mean relative error \\
+            & MSE & Mean squared error \\
+            & WCE & Worst-case relative error \\
+        \bottomrule
+    \end{tabular}
 \end{table}
 
 \subsection{PPA Surrogate}
-\label{subsec:Area and power}
+\label{subsec:ppa_surrogate}
 
-The PPA surrogate uses a shared four-layer GNN encoder with a hidden dimension of 128. Its message-passing layers propagate information along the directed edges of $G_P$ so that the representation of each operation reflects both the selected arithmetic unit and its circuit context. The encoder feeds objective-specific readouts: area and power use separate graph-level aggregations, while latency uses a readout that preserves the order of operations along directed paths.
+The PPA surrogate uses a shared four-layer GNN encoder with a hidden dimension of 128. Its message-passing layers propagate information along the directed edges of $G_{\mathrm{PPA}}$ so that the representation of each operation reflects both the selected arithmetic unit and its circuit context. The encoder feeds objective-specific readout heads, denoted generically by $\mathcal{H}$ in Fig.~\ref{fig:framework}. Area and power use separate graph-level aggregations, while latency uses a readout that preserves the order of operations along directed paths. Let $\widehat{A}_t(\boldsymbol{x})$, $\widehat{P}_t(\boldsymbol{x})$, and $\widehat{L}_t(\boldsymbol{x})$ denote the predicted area, power, and latency of configuration $\boldsymbol{x}$ at round $t$, respectively.
 
 \noindent\textit{1) Area and Power Readouts:}
 Area and power are predicted using separate graph-level readouts. Each readout aggregates the encoded node representations for its corresponding objective. The resulting representation is combined with configuration-level features and passed to an independent regression head to predict system-level area or power.
 
 \noindent\textit{2) Path-Aware Latency Readout:}
-Unlike area and power, latency depends on the paths formed by connected arithmetic operations. The latency readout therefore aggregates the node representations produced by the PPA encoder along these paths. Inspired by max-plus propagation in timing analysis, the readout accumulates hidden representations along arithmetic dependencies in topological order:
+Unlike area and power, latency depends on the paths formed by connected arithmetic operations. The latency readout therefore aggregates the node representations produced by the PPA encoder along these paths. For each node $v\in\mathcal{V}$, let $\boldsymbol{h}_v$ denote its encoded representation, $\boldsymbol{s}_v$ denote its accumulated path state, and $\operatorname{Pred}(v)$ denote the set of its predecessor nodes in $G_{\mathrm{PPA}}$. Inspired by max-plus propagation in timing analysis, the readout accumulates hidden representations along arithmetic dependencies in topological order according to
 \begin{equation}
-\mathbf{s}_v=
-\begin{cases}
-\mathbf{h}_v, & \operatorname{Pred}(v)=\varnothing,\\
-\mathbf{h}_v+\displaystyle\max_{u\in\operatorname{Pred}(v)}
-\mathbf{s}_u, & \text{otherwise},
-\end{cases}
-\label{eq:se_path_aggregation}
+    \boldsymbol{s}_v=
+    \begin{cases}
+        \boldsymbol{h}_v, & \operatorname{Pred}(v)=\varnothing,\\
+        \boldsymbol{h}_v+\displaystyle\max_{u\in\operatorname{Pred}(v)}
+        \boldsymbol{s}_u, & \text{otherwise},
+    \end{cases}
+    \label{eq:se_path_aggregation}
 \end{equation}
-where $\mathbf{h}_v$ is the representation of node $v$, and $\operatorname{Pred}(v)$ denotes its predecessor nodes in the PPA graph $G_P$. The maximum is applied element-wise. The graph-level path representation is obtained as
+where $u$ indexes the predecessor nodes of $v$. The vector $\boldsymbol{s}_v$ aggregates representations along directed paths ending at $v$. The maximum in the recurrence is applied element-wise. We obtain the graph-level path representation $\boldsymbol{z}_{\mathrm{L}}$ by taking the element-wise maximum over all nodes as
 \begin{equation}
-    \mathbf{z}_L=\max_{v\in V}\mathbf{s}_v,
+    \boldsymbol{z}_{\mathrm{L}} = \max_{v\in\mathcal{V}}\boldsymbol{s}_v.
 \end{equation}
-and used for latency prediction without requiring explicit critical-path labels.
+The latency readout uses $\boldsymbol{z}_{\mathrm{L}}$ to predict latency without explicit critical-path labels.
 
 \subsection{Application Accuracy Surrogate}
 \label{subsec:accuracy}
 
-Application-level accuracy depends on how approximation errors propagate through the accelerator. To capture this relationship, we use a separate five-layer GraphSAGE encoder~\cite{hamilton2017graphsage} with a hidden dimension of 128. GraphSAGE aggregates neighboring node features on $G_S$. Stacking these layers allows an operation's representation to incorporate approximation-related information from multiple hops in the application graph. This branch uses the arithmetic-error features introduced above to learn how the selected units affect the application output.
+Application-level accuracy depends on how approximation errors propagate through the accelerator. To capture this relationship, we use a separate five-layer GraphSAGE encoder~\cite{hamilton2017graphsage} with a hidden dimension of 128. GraphSAGE aggregates neighboring node features on $G_{\mathrm{ACC}}$. Stacking these layers allows an operation's representation to incorporate approximation-related information from multiple hops in the application graph. This branch uses the arithmetic-error features introduced above to learn how the selected units affect the application output.
 
-For a given configuration $\mathbf{x}$, the model predicts SSIM for each evaluation image. The configuration-level accuracy is obtained by averaging these predictions:
+For a given configuration $\boldsymbol{x}$, the model predicts SSIM for each evaluation image. The configuration-level accuracy at round $t$ is obtained by averaging these predictions as
 \begin{equation}
-    \widehat{\mathrm{Acc}}(\mathbf{x})
+    \widehat{\mathrm{Acc}}_t(\boldsymbol{x})
     =
     \frac{1}{M}
     \sum_{j=1}^{M}
-    \widehat{\mathrm{SSIM}}_j(\mathbf{x}),
+    \widehat{\mathrm{SSIM}}_{t,j}(\boldsymbol{x}),
     \label{eq:se_accuracy_prediction}
 \end{equation}
-where $M$ is the number of evaluation images and $\widehat{\mathrm{SSIM}}_j(\mathbf{x})$ denotes the predicted SSIM for image $j$. The resulting accuracy estimate is used together with the PPA predictions during DSE.
+where $M$ is the number of evaluation images and $\widehat{\mathrm{SSIM}}_{t,j}(\boldsymbol{x})$ denotes the predicted SSIM for image $j$ at round $t$. The resulting accuracy estimate is used together with the PPA predictions during DSE.
 
 \subsection{Surrogate Training and Updates}
 \label{subsec:surrogate_training}
 
-The two models are trained separately on the initial measured configurations in $\mathcal{D}_0$. Each configuration provides a graph input for each branch and its corresponding regression targets. For the PPA model, the targets are area, power, and latency obtained from logic synthesis. The latency target is the measured latency of the complete accelerator, so training the path-aware readout does not require labels for individual critical-path nodes. For the accuracy model, application execution provides an SSIM target for each evaluation image. The predicted scores are averaged to obtain the configuration-level accuracy used by DSE.
+The two models are trained separately on the initial measured configurations in $\mathcal{D}_0$. Each configuration $\boldsymbol{x}$ provides a graph input for each branch and its corresponding regression targets, with $y$ denoting an individual measured target label in Fig.~\ref{fig:framework}. For the PPA model, the targets are area, power, and latency obtained from logic synthesis, forming the target vector $\boldsymbol{y}_{\mathrm{PPA}}(\boldsymbol{x})=(A(\boldsymbol{x}),P(\boldsymbol{x}),L(\boldsymbol{x}))$. The latency target is the measured latency of the complete accelerator, so training the path-aware readout does not require labels for individual critical-path nodes. For the accuracy model, application execution provides an SSIM target for each evaluation image, forming the target vector $\boldsymbol{y}_{\mathrm{ACC}}(\boldsymbol{x})=(\mathrm{SSIM}_1(\boldsymbol{x}),\ldots,\mathrm{SSIM}_M(\boldsymbol{x}))$, where $\mathrm{SSIM}_j(\boldsymbol{x})$ denotes the measured SSIM for image $j$. The predicted scores are averaged to obtain the configuration-level accuracy used by DSE.
 
 During the self-evolving search, the configurations selected for evaluation in Section~\ref{subsec:framework_overview} provide new labeled examples. Once an evaluation batch is complete, both models are further trained on the cumulative dataset $\mathcal{D}_{t+1}$, which retains the earlier measurements as well as the new ones. The updated models are used to score candidates in the next search round. Latency calibration uses residuals computed with the current model at prediction time. The measured latency remains the training target.
 
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/figures/Fig2.pdf}
+    \caption{Path-aware latency prediction and local calibration.
+    (a) $\boldsymbol{h}_v$ denotes the node representation and
+    $\boldsymbol{s}_v$ the accumulated path state. The element-wise
+    maximum of predecessor states is added to the current node
+    representation, followed by global max pooling and latency regression.
+    (b) The nearest measured reference configuration is used to
+    calibrate the candidate latency through the predicted latency
+    difference. Vector entries and configurations are illustrative.}
+    \label{fig:latency_mechanism}
+\end{figure}
 \subsection{Local Latency Calibration}
 \label{subsec:local_latency_calibration}
 
 The path-aware readout provides the direct latency estimate. When labeled data are limited, nearby configurations can exhibit a shared prediction bias. ApproxPilot-SE uses the residual of the nearest measured configuration to correct the candidate estimate when the reference is sufficiently close.
+Fig.~\ref{fig:latency_mechanism}(a) illustrates how node embeddings accumulate along arithmetic dependencies before global max pooling.
 
 \noindent\textit{1) Reference Retrieval and Residual Correction:}
 
-At feedback round $t$, let $\mathcal{R}_t$ denote the set of configurations with measured latency in the cumulative training set. For each reference $\mathbf{r}\in\mathcal{R}_t$, its prediction residual is
+At feedback round $t$, the calibration reference set $\mathcal{R}_t$ contains configurations with measured latency in the cumulative training set. For each reference $\boldsymbol{r}\in\mathcal{R}_t$, its prediction residual is
 \begin{equation}
-    \rho_t(\mathbf{r})
+    \rho_t(\boldsymbol{r})
     =
-    L(\mathbf{r})
+    L(\boldsymbol{r})
     -
-    \widehat L_t(\mathbf{r}),
+    \widehat{L}_t(\boldsymbol{r}),
     \label{eq:se_reference_residual}
 \end{equation}
-where $L(\mathbf{r})$ denotes the measured latency and $\widehat L_t(\mathbf{r})$ is the current surrogate prediction.
+where $L(\boldsymbol{r})$ denotes the measured latency and $\widehat{L}_t(\boldsymbol{r})$ is the current surrogate prediction.
 
-Configuration proximity is measured by Hamming distance:
+Configuration proximity is measured by the Hamming distance
 \begin{equation}
-    d_H(\mathbf{x},\mathbf{r})
+    d_{\mathrm{H}}(\boldsymbol{x},\boldsymbol{r})
     =
     \sum_{i=1}^{N}
     \mathbb{I}[x_i\neq r_i],
     \label{eq:se_hamming_distance}
 \end{equation}
-where $\mathbb{I}[\cdot]$ is the indicator function and $N$ is the number of configurable arithmetic sites.
+where $\mathbb{I}[\cdot]$ is the indicator function and $r_i$ denotes the implementation selected for site $i$ in reference configuration $\boldsymbol{r}$.
 
-For an unevaluated configuration $\mathbf{x}$, the nearest measured reference is
+For an unevaluated configuration $\boldsymbol{x}$, the nearest measured reference is
 \begin{equation}
-    \mathbf{r}_t^*(\mathbf{x})
+    \boldsymbol{r}_t^*(\boldsymbol{x})
     \in
-    \arg\min_{\mathbf{r}\in\mathcal{R}_t}
-    d_H(\mathbf{x},\mathbf{r}).
+    \arg\min_{\boldsymbol{r}\in\mathcal{R}_t}
+    d_{\mathrm{H}}(\boldsymbol{x},\boldsymbol{r}).
     \label{eq:se_nearest_anchor}
 \end{equation}
 
-Let $d_{\max}$ denote the maximum calibration distance. The calibrated latency estimate is
+Let $\boldsymbol{x}_{\mathrm{ex}}$ denote the fully exact configuration. For brevity, write $\boldsymbol{r}_t^*=\boldsymbol{r}_t^*(\boldsymbol{x})$ for the nearest measured reference to the current candidate. Let $d_{\max}$ denote the maximum Hamming distance allowed for calibration. The calibrated latency estimate is
 \begin{equation}
-    \widetilde L_t(\mathbf{x})
+    \widetilde{L}_t(\boldsymbol{x})
     =
     \begin{cases}
-    L_{\mathrm{ex}},
-    &\mathbf{x}=\mathbf{x}_{\mathrm{ex}},\\[2pt]
-    \widehat L_t(\mathbf{x})
-    +\rho_t(\mathbf{r}_t^*),
-    &d_H(\mathbf{x},\mathbf{r}_t^*)\le d_{\max},\\[2pt]
-    \widehat L_t(\mathbf{x}),
-    &\text{otherwise}.
+        L_{\mathrm{ex}},
+        &\boldsymbol{x}=\boldsymbol{x}_{\mathrm{ex}},\\[2pt]
+        \widehat{L}_t(\boldsymbol{x})
+        +\rho_t(\boldsymbol{r}_t^*),
+        &d_{\mathrm{H}}(\boldsymbol{x},\boldsymbol{r}_t^*)\le d_{\max},\\[2pt]
+        \widehat{L}_t(\boldsymbol{x}),
+        &\text{otherwise}.
     \end{cases}
     \label{eq:se_latency_calibration}
 \end{equation}
 
+Fig.~\ref{fig:latency_mechanism}(b) shows how this predicted difference is applied to the measured reference latency.
 For the exact design, the measured latency is used. For other configurations, the direct surrogate prediction is retained if no reference lies within the calibration neighborhood.
 
-For a candidate with an applicable reference, Eq.~\ref{eq:se_latency_calibration} becomes
+For a candidate other than the fully exact design whose nearest reference lies within $d_{\max}$, the calibrated estimate is
 \begin{equation}
-    \widetilde L_t(\mathbf{x})
+    \widetilde{L}_t(\boldsymbol{x})
     =
-    L(\mathbf{r}_t^*)
+    L(\boldsymbol{r}_t^*)
     +
-    \widehat L_t(\mathbf{x})
+    \widehat{L}_t(\boldsymbol{x})
     -
-    \widehat L_t(\mathbf{r}_t^*).
+    \widehat{L}_t(\boldsymbol{r}_t^*).
     \label{eq:se_difference_calibration}
 \end{equation}
 
@@ -166,40 +183,40 @@ The first term provides a measured latency anchor. The remaining terms estimate 
 \noindent\textit{2) Effect on Prediction Error:}
 To examine the calibration effect, define the original prediction error as
 \begin{equation}
-    e_t(\mathbf{x})
+    \varepsilon_t(\boldsymbol{x})
     =
-    \widehat L_t(\mathbf{x})-L(\mathbf{x}).
+    \widehat{L}_t(\boldsymbol{x})-L(\boldsymbol{x}).
     \label{eq:se_direct_error}
 \end{equation}
 
-Substituting Eq.~\ref{eq:se_difference_calibration} gives
+Let $\varepsilon_{\mathrm{cal},t}(\boldsymbol{x}) = \widetilde{L}_t(\boldsymbol{x}) - L(\boldsymbol{x})$ denote the calibrated prediction error. For a candidate corrected using a measured reference, substituting \eqref{eq:se_difference_calibration} gives
 \begin{equation}
-    e_{\mathrm{cal},t}(\mathbf{x})
+    \varepsilon_{\mathrm{cal},t}(\boldsymbol{x})
     =
-    e_t(\mathbf{x})
+    \varepsilon_t(\boldsymbol{x})
     -
-    e_t(\mathbf{r}_t^*).
+    \varepsilon_t(\boldsymbol{r}_t^*).
     \label{eq:se_calibrated_error}
 \end{equation}
 
-Thus, the calibrated prediction error is the difference between the errors of the candidate and its reference. Suppose neighboring configurations share a common bias component $b_t$:
+The calibrated prediction error is the difference between the prediction errors of the candidate and its reference. Suppose the candidate and its reference share a bias term $b_t$. Let $\delta_t(\cdot)$ denote the remaining configuration-specific error, such that
 \begin{equation}
 \begin{aligned}
-    e_t(\mathbf{x})
-    &=b_t+\delta_t(\mathbf{x}),\\
-    e_t(\mathbf{r}_t^*)
-    &=b_t+\delta_t(\mathbf{r}_t^*).
+    \varepsilon_t(\boldsymbol{x})
+    &=b_t+\delta_t(\boldsymbol{x}),\\
+    \varepsilon_t(\boldsymbol{r}_t^*)
+    &=b_t+\delta_t(\boldsymbol{r}_t^*).
 \end{aligned}
 \label{eq:se_bias_decomposition}
 \end{equation}
 
 The calibrated error then becomes
 \begin{equation}
-    e_{\mathrm{cal},t}(\mathbf{x})
+    \varepsilon_{\mathrm{cal},t}(\boldsymbol{x})
     =
-    \delta_t(\mathbf{x})
+    \delta_t(\boldsymbol{x})
     -
-    \delta_t(\mathbf{r}_t^*).
+    \delta_t(\boldsymbol{r}_t^*).
     \label{eq:se_bias_cancellation}
 \end{equation}
 
